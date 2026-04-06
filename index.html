@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+<meta charset="UTF-8">
+<title>Omar Hub - Company UI</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  color:white;
+  overflow-x:hidden;
+  transition:0.5s;
+}
+
+/* 🌙 الخلفية */
+body.dark{
+  background: linear-gradient(-45deg,#0f2027,#203a43,#2c5364,#000);
+  background-size:400% 400%;
+  animation:bg 10s ease infinite;
+}
+
+body.light{
+  background:#f2f2f2;
+  color:#111;
+}
+
+@keyframes bg{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* Header */
+.header{
+  text-align:center;
+  padding:20px;
+  font-size:28px;
+  font-weight:bold;
+}
+
+/* topbar */
+.topbar{
+  text-align:center;
+}
+
+.toggle{
+  padding:10px;
+  border:none;
+  border-radius:10px;
+  margin:5px;
+  cursor:pointer;
+  background:#2196f3;
+  color:white;
+}
+
+/* cards */
+.container{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:20px;
+  padding:20px;
+}
+
+.card{
+  width:250px;
+  padding:20px;
+  border-radius:20px;
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(10px);
+  box-shadow:0 10px 30px rgba(0,0,0,0.5);
+  text-align:center;
+  transition:0.4s;
+}
+
+.card:hover{
+  transform:translateY(-10px) scale(1.05);
+}
+
+.vote{
+  background:#00c853;
+  border:none;
+  padding:10px;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+/* WhatsApp */
+.whatsapp{
+  background:#25D366;
+  color:white;
+  padding:12px;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  width:220px;
+}
+
+/* BOARD */
+.board{
+  margin:30px auto;
+  width:80%;
+  max-width:500px;
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(10px);
+  border-radius:20px;
+  padding:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.5);
+}
+
+.item{
+  display:flex;
+  justify-content:space-between;
+  padding:10px;
+  margin:8px 0;
+  background:rgba(0,0,0,0.3);
+  border-radius:10px;
+}
+
+/* SIDEBAR */
+.side-bar{
+  position:fixed;
+  right:0;
+  top:50%;
+  transform:translateY(-50%);
+  background:rgba(0,0,0,0.6);
+  backdrop-filter:blur(10px);
+  padding:15px;
+  border-radius:15px 0 0 15px;
+  text-align:center;
+}
+
+.side-bar button{
+  display:block;
+  width:110px;
+  margin:8px auto;
+  padding:10px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.side-bar button:nth-child(2){background:#2196f3;color:white;}
+.side-bar button:nth-child(3){background:#00c853;color:white;}
+.side-bar button:nth-child(4){background:#ff9800;color:white;}
+
+/* INFO */
+.infoBox{
+  display:none;
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  background:rgba(0,0,0,0.7);
+  justify-content:center;
+  align-items:center;
+}
+
+.infoContent{
+  background:white;
+  color:black;
+  padding:20px;
+  border-radius:20px;
+  width:250px;
+  text-align:center;
+}
+
+.infoContent button{
+  margin-top:10px;
+  padding:10px;
+  border:none;
+  border-radius:10px;
+  background:red;
+  color:white;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body class="dark">
+
+<!-- SIDEBAR -->
+<div class="side-bar">
+  <h3>👤 Account</h3>
+  <button onclick="alert('Sign In قريبًا')">Sign in</button>
+  <button onclick="alert('Sign Up قريبًا')">Sign up</button>
+  <button onclick="showInfo()">Info ℹ️</button>
+</div>
+
+<div class="header">🚀 Omar Hub - Company UI</div>
+
+<div class="topbar">
+  <button class="toggle" onclick="toggleLang()">🌍 عربي / English</button>
+  <button class="toggle" onclick="toggleTheme()">🌙 / ☀️</button>
+</div>
+
+<!-- CARDS -->
+<div class="container">
+
+  <div class="card">
+    <h2 id="wtitle">Website</h2>
+    <p id="wtext">Web Design</p>
+    <button class="vote" onclick="vote('w')">👍</button>
+    <p id="wv">0</p>
+  </div>
+
+  <div class="card">
+    <h2 id="gtitle">Game</h2>
+    <p id="gtext">Game Dev</p>
+    <button class="vote" onclick="vote('g')">👍</button>
+    <p id="gv">0</p>
+  </div>
+
+  <div class="card">
+    <h2 id="atitle">Apps</h2>
+    <p id="atext">App Dev</p>
+    <button class="vote" onclick="vote('a')">👍</button>
+    <p id="av">0</p>
+  </div>
+
+</div>
+
+<!-- WHATSAPP -->
+<div style="text-align:center;">
+  <button class="whatsapp" onclick="openChannel()">💬 واتساب</button>
+</div>
+
+<!-- BOARD -->
+<div class="board">
+  <h2>🏆 Voting Board</h2>
+  <div id="boardList"></div>
+</div>
+
+<!-- INFO -->
+<div class="infoBox" id="infoBox">
+  <div class="infoContent">
+    <h3>ℹ️ Info</h3>
+    <p>📞 01032120559</p>
+    <p>📧 Omar.eslam1620@gmail.com</p>
+    <p>💳 InstaPay</p>
+    <button onclick="closeInfo()">Close</button>
+  </div>
+</div>
+
+<script>
+
+let wv=0,gv=0,av=0;
+let lang="ar";
+let theme="dark";
+
+function vote(t){
+  if(t=="w")wv++;
+  if(t=="g")gv++;
+  if(t=="a")av++;
+
+  document.getElementById("wv").innerText=wv;
+  document.getElementById("gv").innerText=gv;
+  document.getElementById("av").innerText=av;
+
+  updateBoard();
+}
+
+function updateBoard(){
+  let data=[
+    {n:"Website",v:wv},
+    {n:"Game",v:gv},
+    {n:"Apps",v:av}
+  ];
+
+  data.sort((a,b)=>b.v-a.v);
+
+  let html="";
+  data.forEach((d,i)=>{
+    html+=`<div class="item"><span>${i+1}. ${d.n}</span><b>${d.v}</b></div>`;
+  });
+
+  document.getElementById("boardList").innerHTML=html;
+}
+
+function toggleTheme(){
+  theme=(theme=="dark")?"light":"dark";
+  document.body.className=theme;
+}
+
+function toggleLang(){
+  lang=(lang=="ar")?"en":"ar";
+
+  if(lang=="en"){
+    document.getElementById("wtitle").innerText="Website";
+    document.getElementById("gtitle").innerText="Game";
+    document.getElementById("atitle").innerText="Apps";
+    document.getElementById("wtext").innerText="Web Design";
+    document.getElementById("gtext").innerText="Game Dev";
+    document.getElementById("atext").innerText="App Dev";
+  }else{
+    document.getElementById("wtitle").innerText="مواقع";
+    document.getElementById("gtitle").innerText="ألعاب";
+    document.getElementById("atitle").innerText="تطبيقات";
+    document.getElementById("wtext").innerText="تصميم مواقع";
+    document.getElementById("gtext").innerText="ألعاب";
+    document.getElementById("atext").innerText="تطبيقات";
+  }
+}
+
+function openChannel(){
+  window.open("https://whatsapp.com/channel/0029Vb7tY4A8KMqrks5W0Y0h","_blank");
+}
+
+function showInfo(){
+  document.getElementById("infoBox").style.display="flex";
+}
+
+function closeInfo(){
+  document.getElementById("infoBox").style.display="none";
+}
+
+updateBoard();
+
+</script>
+
+</body>
+</html>
